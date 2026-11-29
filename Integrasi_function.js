@@ -1,74 +1,70 @@
-function tampilkanNama() {
-    console.log("Nama saya adalah Huzair");
-}
-tampilkanNama();
-tampilkanNama();
-tampilkanNama();
+const nilaiPraktik = [80, 70, 90, 65, 75, 85];
+const batasTuntas = 75;
 
-function tampilkanInformasi() {
-    console.log("Umur saya adalah 17 tahun");
-    console.log("Saya tinggal di rumah");
-}
-tampilkanInformasi();
+// Tahap 1 - Function menampilkan nilai
+function tampilkanNilai(nilai) {
+    console.log("=== NILAI PRAKTIK SISWA ===");
 
-function tampilkanGaris() {
-    console.log("===================================");
-}
-tampilkanGaris();
-console.log("Tanggal 30 PAS");
-tampilkanGaris();
-
-function tampilkanSalam(nama) {
-    console.log(`Selamat datang, ${nama}`);
-}
-tampilkanSalam("Huzair");
-tampilkanSalam("Fahmi");
-
-function tampilkanSalam(nama1, umur) {
-    console.log(`Nama saya adalah ${nama1}`);
-    console.log(`Umur saya adalah ${umur} tahun`);
-}
-tampilkanSalam("Huzair", "17");
-
-function hitungLuasPersegi(sisi) {
-    return sisi * sisi;
-}
-const luas = hitungLuasPersegi(5);
-console.log(luas);
-
-function periksaNilai(nilai) {
-    if (nilai < 0 || nilai > 100) {
-        return "Nilai tidak valid";
-    }
-    return "Nilai valid";
-}
-console.log(periksaNilai(50));
-console.log(periksaNilai(149));
-
-const hitungLuasSegitiga = (alas, tinggi) => {
-    return (alas * tinggi) / 2;
-};
-const luasSegitiga = hitungLuasSegitiga(10, 5);
-console.log(luasSegitiga);
-
-function hitungNilaiAkhir(nilaiTugas, nilaiUjian) {
-    return (nilaiTugas * 0.4) + (nilaiUjian * 0.6);
-}
-
-function tentukanStatus(nilaiAkhir) {
-    if (nilaiAkhir >= 75) {
-        return "Tuntas";
-    } else {
-        return "Tidak Tuntas";
+    for (let i = 0; i < nilai.length; i++) {
+        console.log("Siswa " + (i + 1) + ": " + nilai[i]);
     }
 }
 
-function buatLaporanNilai(nama, nilaiTugas, nilaiUjian) {
-    let nilaiAkhir = hitungNilaiAkhir(nilaiTugas, nilaiUjian);
-    let status = tentukanStatus(nilaiAkhir);
+// Tahap 2 - Function menghitung rata-rata
+function hitungRataRata(nilai) {
+    if (nilai.length === 0) {
+        return 0;
+    }
 
-    return `Nama: ${nama}, Nilai Tugas: ${nilaiTugas}, Nilai Ujian: ${nilaiUjian}, Nilai Akhir: ${nilaiAkhir}, Status: ${status}`;
+    let total = 0;
+
+    for (let i = 0; i < nilai.length; i++) {
+        total += nilai[i];
+    }
+
+    let rataRata = total / nilai.length;
+
+    return rataRata;
 }
 
-let laporan = buatLaporanNilai("Budi", 80, 90);
-console.log(laporan);
+// Tahap 3 - Function menghitung jumlah siswa tuntas
+function hitungJumlahTuntas(nilai, batas) {
+    let jumlahTuntas = 0;
+
+    for (let i = 0; i < nilai.length; i++) {
+        if (nilai[i] >= batas) {
+            jumlahTuntas++;
+        }
+    }
+
+    return jumlahTuntas;
+}
+
+// Tahap 4 - Menampilkan rekapitulasi
+tampilkanNilai(nilaiPraktik);
+
+let jumlahSiswa = nilaiPraktik.length;
+let rataRata = hitungRataRata(nilaiPraktik);
+let jumlahTuntas = hitungJumlahTuntas(nilaiPraktik, batasTuntas);
+let jumlahBelumTuntas = jumlahSiswa - jumlahTuntas;
+
+console.log("\n=== REKAPITULASI ===");
+console.log("Jumlah Siswa: " + jumlahSiswa);
+console.log("Nilai Rata-rata: " + rataRata);
+console.log("Jumlah Tuntas: " + jumlahTuntas);
+console.log("Jumlah Belum Tuntas: " + jumlahBelumTuntas);
+
+// Tahap 5 - Pengujian Program
+console.log("\n=== PENGUJIAN PROGRAM ===");
+
+const nilaiPengujian = [60, 65, 70, 80, 90];
+
+let jumlahSiswaUji = nilaiPengujian.length;
+let rataRataUji = hitungRataRata(nilaiPengujian);
+let tuntasUji = hitungJumlahTuntas(nilaiPengujian, batasTuntas);
+let belumTuntasUji = jumlahSiswaUji - tuntasUji;
+
+console.log("Jumlah Siswa: " + jumlahSiswaUji);
+console.log("Nilai Rata-rata: " + rataRataUji);
+console.log("Jumlah Siswa Tuntas: " + tuntasUji);
+console.log("Jumlah Siswa Belum Tuntas: " + belumTuntasUji);
