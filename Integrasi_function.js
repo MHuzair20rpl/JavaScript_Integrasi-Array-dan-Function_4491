@@ -50,3 +50,25 @@ const hitungLuasSegitiga = (alas, tinggi) => {
 };
 const luasSegitiga = hitungLuasSegitiga(10, 5);
 console.log(luasSegitiga);
+
+function hitungNilaiAkhir(nilaiTugas, nilaiUjian) {
+    return (nilaiTugas * 0.4) + (nilaiUjian * 0.6);
+}
+
+function tentukanStatus(nilaiAkhir) {
+    if (nilaiAkhir >= 75) {
+        return "Tuntas";
+    } else {
+        return "Tidak Tuntas";
+    }
+}
+
+function buatLaporanNilai(nama, nilaiTugas, nilaiUjian) {
+    let nilaiAkhir = hitungNilaiAkhir(nilaiTugas, nilaiUjian);
+    let status = tentukanStatus(nilaiAkhir);
+
+    return `Nama: ${nama}, Nilai Tugas: ${nilaiTugas}, Nilai Ujian: ${nilaiUjian}, Nilai Akhir: ${nilaiAkhir}, Status: ${status}`;
+}
+
+let laporan = buatLaporanNilai("Budi", 80, 90);
+console.log(laporan);
