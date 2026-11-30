@@ -85,3 +85,27 @@ if (hapusBarang(daftarBarang, "Mouse")) {
 
 console.log("\nDaftar Barang Terbaru:");
 tampilkanBarang(daftarBarang);
+
+// TAHAP 6 - Pengujian Program
+console.log("\n=== PENGUJIAN PROGRAM ===");
+
+let dataUji = [...daftarBarang];
+
+console.log("\n[Uji Tambah Printer]");
+console.log(tambahBarang(dataUji, "Printer") ? "Barang berhasil ditambahkan." : "Penambahan ditolak.");
+
+console.log("\n[Uji Tambah Monitor]");
+console.log(tambahBarang(dataUji, "Monitor") ? "Barang berhasil ditambahkan." : "Penambahan ditolak.");
+
+console.log("\n[Uji Tambah Kosong]");
+console.log(tambahBarang(dataUji, "") ? "Barang berhasil ditambahkan." : "Penambahan ditolak.");
+
+console.log("\n[Uji Cari Scanner]");
+console.log("Indeks Scanner: " + cariBarang(dataUji, "Scanner"));
+
+console.log("\n[Uji Hapus Scanner]");
+console.log(hapusBarang(dataUji, "Scanner") ? "Penghapusan berhasil." : "Penghapusan gagal.");
+
+console.log("\n[Uji Array Kosong]");
+tampilkanBarang([]);
+
