@@ -53,3 +53,35 @@ function hapusBarang(daftar, namaBarang) {
 
     return false;
 }
+
+// TAHAP 5 - Mengintegrasikan Seluruh Function
+console.log("=== INVENTARIS LABORATORIUM ===");
+
+console.log("\nDaftar Barang Awal:");
+tampilkanBarang(daftarBarang);
+
+console.log("\n[Tambah Barang]");
+if (tambahBarang(daftarBarang, "Webcam")) {
+    console.log("Webcam berhasil ditambahkan.");
+} else {
+    console.log("Penambahan barang ditolak.");
+}
+
+console.log("\n[Cari Barang]");
+let hasilCari = cariBarang(daftarBarang, "Monitor");
+
+if (hasilCari !== -1) {
+    console.log("Monitor ditemukan pada indeks " + hasilCari + ".");
+} else {
+    console.log("Monitor tidak ditemukan.");
+}
+
+console.log("\n[Hapus Barang]");
+if (hapusBarang(daftarBarang, "Mouse")) {
+    console.log("Mouse berhasil dihapus.");
+} else {
+    console.log("Penghapusan barang gagal.");
+}
+
+console.log("\nDaftar Barang Terbaru:");
+tampilkanBarang(daftarBarang);
