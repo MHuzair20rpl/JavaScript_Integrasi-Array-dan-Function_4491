@@ -37,4 +37,19 @@ function tambahBarang(daftar, namaBarang) {
     daftar.push(namaBarang);
     return true;
 }
+// TAHAP 3 - Function Mencari Barang
+function cariBarang(daftar, namaBarang) {
+    return daftar.indexOf(namaBarang);
+}
 
+// TAHAP 4 - Function Menghapus Barang
+function hapusBarang(daftar, namaBarang) {
+    let indeks = daftar.indexOf(namaBarang);
+
+    if (indeks !== -1) {
+        daftar.splice(indeks, 1);
+        return true;
+    }
+
+    return false;
+}
