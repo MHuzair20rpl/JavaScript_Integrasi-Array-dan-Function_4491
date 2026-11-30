@@ -23,3 +23,18 @@ console.log(hapusBarang(dataUji, "Scanner") ? "Penghapusan berhasil." : "Penghap
 
 console.log("\n[Uji Array Kosong]");
 tampilkanBarang([]);
+
+// TAHAP 2 - Function Menambahkan Barang
+function tambahBarang(daftar, namaBarang) {
+    if (typeof namaBarang !== "string" || namaBarang.trim() === "") {
+        return false;
+    }
+
+    if (daftar.includes(namaBarang)) {
+        return false;
+    }
+
+    daftar.push(namaBarang);
+    return true;
+}
+
