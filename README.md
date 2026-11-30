@@ -19,8 +19,120 @@ Materi yang digunakan meliputi:
 - Return
 - Perulangan
 - Percabangan
+# Soal 1 — Sistem Pengelolaan Inventaris Laboratorium Komputer
 
-## B. Soal 1 — Sistem Pengelolaan Inventaris Laboratorium Komputer
+## Deskripsi
+Program JavaScript sederhana untuk mengelola inventaris laboratorium komputer. Program ini digunakan untuk menampilkan, menambahkan, mencari, dan menghapus data barang menggunakan Array dan Function.
+
+## Tujuan
+- Memahami manipulasi Array.
+- Memahami penggunaan Function dan Parameter.
+- Memahami penggunaan Return.
+- Menerapkan perulangan dan percabangan dalam JavaScript.
+
+## Data Awal
+```javascript
+const daftarBarang = [
+    "Keyboard",
+    "Mouse",
+    "Monitor",
+    "Kabel HDMI"
+];
+```
+
+## Function yang Digunakan
+
+1. **tampilkanBarang()**
+   - Menampilkan seluruh daftar barang.
+   - Menampilkan nomor urut barang.
+   - Menampilkan jumlah barang.
+   - Menampilkan pesan jika Array kosong.
+
+2. **tambahBarang()**
+   - Menambahkan barang baru menggunakan `push()`.
+   - Memeriksa barang duplikat menggunakan `includes()`.
+   - Mengembalikan `true` jika berhasil dan `false` jika gagal.
+
+3. **cariBarang()**
+   - Mencari barang menggunakan `indexOf()`.
+   - Mengembalikan indeks barang.
+   - Mengembalikan `-1` jika barang tidak ditemukan.
+
+4. **hapusBarang()**
+   - Menghapus barang menggunakan `splice()`.
+   - Mengembalikan `true` jika berhasil dan `false` jika gagal.
+
+## Urutan Operasi
+1. Menampilkan daftar barang awal.
+2. Menambahkan barang "Webcam".
+3. Mencari barang "Monitor".
+4. Menghapus barang "Mouse".
+5. Menampilkan daftar barang terbaru.
+6. Melakukan pengujian program.
+
+## Hasil Output
+
+```text
+=== INVENTARIS LABORATORIUM ===
+
+Daftar Barang Awal:
+1. Keyboard
+2. Mouse
+3. Monitor
+4. Kabel HDMI
+Jumlah Barang: 4
+
+[Tambah Barang]
+Webcam berhasil ditambahkan.
+
+[Cari Barang]
+Monitor ditemukan pada indeks 2.
+
+[Hapus Barang]
+Mouse berhasil dihapus.
+
+Daftar Barang Terbaru:
+1. Keyboard
+2. Monitor
+3. Kabel HDMI
+4. Webcam
+Jumlah Barang: 4
+```
+
+## Pengujian Program
+
+| No. | Pengujian | Hasil |
+|---|---|---|
+| 1 | Menambahkan Printer | Berhasil |
+| 2 | Menambahkan Monitor | Ditolak |
+| 3 | Menambahkan data kosong | Ditolak |
+| 4 | Mencari Scanner | Indeks -1 |
+| 5 | Menghapus Scanner | Gagal |
+| 6 | Menampilkan Array kosong | Daftar barang kosong |
+
+## Teknologi
+- JavaScript
+- Node.js
+- Visual Studio Code
+
+## Cara Menjalankan Program
+
+1. Buka file .
+2. Buka terminal.
+3. Jalankan perintah:
+
+```bash
+node soal_1.js
+```
+
+4. Hasil program akan ditampilkan pada terminal.
+
+---
+
+**Kesimpulan**
+
+Program ini menerapkan manipulasi Array dan Function dalam JavaScript untuk mengelola data inventaris laboratorium komputer. Seluruh fungsi dibuat secara terpisah agar program lebih terstruktur dan mudah dipahami.
+## B. Soal 2 — Sistem Pengelolaan Inventaris Laboratorium Komputer
 
 **Nama file:** `01-inventaris-lab.js`
 
@@ -120,3 +232,5 @@ Hasil:
 Melalui tugas ini, penggunaan Array dan Function dalam JavaScript dapat membantu mengolah data dengan lebih terstruktur. Setiap fungsi memiliki tugas masing-masing sehingga program lebih mudah dipahami, dijalankan, dan diuji.
 
 Program ini juga menerapkan parameter, return, perulangan, dan percabangan sesuai materi pembelajaran Pemrograman Web kelas XI RPL 2.
+
+
