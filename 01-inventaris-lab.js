@@ -18,12 +18,6 @@ function tampilkanBarang(daftar) {
 }
 
 
-console.log("\n[Uji Hapus Scanner]");
-console.log(hapusBarang(dataUji, "Scanner") ? "Penghapusan berhasil." : "Penghapusan gagal.");
-
-console.log("\n[Uji Array Kosong]");
-tampilkanBarang([]);
-
 // TAHAP 2 - Function Menambahkan Barang
 function tambahBarang(daftar, namaBarang) {
     if (typeof namaBarang !== "string" || namaBarang.trim() === "") {
